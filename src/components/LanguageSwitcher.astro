@@ -1,0 +1,85 @@
+---
+import { cn } from '../lib/utils';
+
+export interface Props {
+  currentLang: 'en' | 'zh';
+  class?: string;
+}
+
+const { currentLang, class: className = "" } = Astro.props;
+
+const languages = [
+  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'zh', name: '中文', flag: '🇨🇳' }
+];
+
+// Get current URL and construct proper language URLs
+const currentUrl = new URL(Astro.request.url);
+const currentPath = currentUrl.pathname;
+
+// Function to create language URL
+function createLanguageUrl(langCode: string): string {
+  const url = new URL(Astro.request.url);
+  url.searchParams.set('lang', langCode);
+  return url.toString();
+}
+---
+
+<div class={cn("flex items-center space-x-2", className)}>
+  {languages.map((lang) => (
+    <a
+      href={createLanguageUrl(lang.code)}
+      class={cn(
+        "flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+        currentLang === lang.code
+          ? "bg-[#0f4746] text-white"
+          : "text-gray-600 hover:text-[#0f4746] hover:bg-gray-100"
+      )}
+    >
+      <span>{lang.flag}</span>
+      <span>{lang.name}</span>
+    </a>
+  ))}
+</div>
+
+<script>
+  // Language switching functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get current language from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentLang = urlParams.get('lang') || 'en';
+    
+    // Update language switcher active state
+    const languageButtons = document.querySelectorAll('a[href*="lang="]');
+    languageButtons.forEach(button => {
+      const href = button.getAttribute('href');
+      if (href && href.includes(`lang=${currentLang}`)) {
+        button.classList.add('bg-[#0f4746]', 'text-white');
+        button.classList.remove('text-gray-600', 'hover:text-[#0f4746]', 'hover:bg-gray-100');
+      } else {
+        button.classList.remove('bg-[#0f4746]', 'text-white');
+        button.classList.add('text-gray-600', 'hover:text-[#0f4746]', 'hover:bg-gray-100');
+      }
+    });
+    
+    // Add click event listeners for client-side language switching
+    languageButtons.forEach(button => {
+      button.addEventListener('click', function(this: HTMLAnchorElement, e: Event) {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        if (!href) return;
+        
+        const url = new URL(href, window.location.origin);
+        const selectedLang = url.searchParams.get('lang');
+        
+        // Switch language without page reload
+        if (window.switchLanguage && selectedLang) {
+          window.switchLanguage(selectedLang);
+        } else {
+          // Fallback to page reload if function not available
+          window.location.href = url.toString();
+        }
+      });
+    });
+  });
+</script>

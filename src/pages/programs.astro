@@ -1,0 +1,317 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, type Language } from '../i18n/translations';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+
+// Get language from URL params
+const url = new URL(Astro.request.url);
+const lang = (url.searchParams.get('lang') as Language) || 'en';
+const t = translations[lang];
+---
+
+<Layout title={t.programs.title} description={t.programs.subtitle} lang={lang}>
+  <!-- Hero Section -->
+  <section class="relative py-20 bg-gradient-to-br from-[#0f4746] to-[#498280] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          {t.programs.title}
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+          {t.programs.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Programs Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+        <!-- Day Retreat Package -->
+        <Card class="overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#0f4746] to-[#498280] flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              <h2 class="text-3xl font-bold mb-2">{t.programs.dayRetreat.title}</h2>
+              <p class="text-2xl font-semibold">{t.programs.dayRetreat.price}</p>
+            </div>
+          </div>
+          <CardContent class="p-8">
+            <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+              {t.programs.dayRetreat.description}
+            </p>
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '包含内容：' : 'What\'s Included:'}
+              </h3>
+              <ul class="space-y-2">
+                {t.programs.dayRetreat.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <!-- 2-Day/2-Night Wellness Retreat -->
+        <Card class="overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#498280] to-[#0f4746] flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <h2 class="text-3xl font-bold mb-2">{t.programs.wellnessProgram.title}</h2>
+              <p class="text-2xl font-semibold">{t.programs.wellnessProgram.price}</p>
+            </div>
+          </div>
+          <CardContent class="p-8">
+            <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+              {t.programs.wellnessProgram.description}
+            </p>
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '日程安排：' : 'Daily Schedule:'}
+              </h3>
+              <ul class="space-y-2">
+                {t.programs.wellnessProgram.schedule.map((activity, index) => (
+                  <li class="flex items-center space-x-3 text-gray-600">
+                    <span class="w-6 h-6 bg-[#0f4746] text-white rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0">
+                      {index + 1}
+                    </span>
+                    <span>{activity}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personalized Activities Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {t.programs.activities.title}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {t.programs.activities.subtitle}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {t.programs.activities.items.map((activity) => (
+          <Card class="p-6 hover:shadow-lg transition-shadow relative">
+            {activity.comingSoon && (
+              <div class="absolute top-4 right-4 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                {lang === 'zh' ? '即将推出' : 'Coming Soon'}
+              </div>
+            )}
+            <CardHeader>
+              <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+                {activity.name}
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                {activity.description}
+              </p>
+            </CardHeader>
+            <CardContent>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold text-[#0f4746]">
+                  {activity.price}
+                </span>
+                <Button 
+                  href="/booking" 
+                  variant="outline" 
+                  size="sm"
+                  disabled={activity.comingSoon}
+                >
+                  {activity.comingSoon 
+                    ? (lang === 'zh' ? '即将推出' : 'Coming Soon')
+                    : (lang === 'zh' ? '预订' : 'Book')
+                  }
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BBQ Options Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {t.programs.bbq.title}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {t.programs.bbq.subtitle}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {t.programs.bbq.tiers.map((tier, index) => (
+          <Card class={`p-8 hover:shadow-lg transition-shadow relative ${index === 1 ? 'ring-2 ring-[#0f4746] scale-105' : ''}`}>
+            {index === 1 && (
+              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#0f4746] text-white px-4 py-1 rounded-full text-sm font-semibold">
+                {lang === 'zh' ? '推荐' : 'Recommended'}
+              </div>
+            )}
+            <CardHeader class="text-center">
+              <h3 class="text-2xl font-bold text-[#0f4746] mb-2">
+                {tier.name}
+              </h3>
+              <p class="text-3xl font-bold text-[#0f4746] mb-4">
+                {tier.price}
+              </p>
+              <p class="text-gray-600">
+                {tier.description}
+              </p>
+            </CardHeader>
+            <CardContent>
+              <ul class="space-y-3 mb-6">
+                {tier.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button 
+                href="/booking" 
+                size="lg" 
+                class={`w-full ${index === 1 ? 'bg-[#0f4746] hover:bg-[#498280]' : ''}`}
+                variant={index === 1 ? 'default' : 'outline'}
+              >
+                {lang === 'zh' ? '选择套餐' : 'Choose Package'}
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-Improvement Training Camp Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '自修营' : 'Self-Improvement Training Camp'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' 
+            ? '专为城市工作者设计的深度自我提升项目'
+            : 'Intensive self-improvement program designed for urban workers'
+          }
+        </p>
+      </div>
+      
+      <Card class="max-w-4xl mx-auto p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-[#0f4746] mb-4">
+              {lang === 'zh' ? '专为城市专业人士设计' : 'Designed for Urban Professionals'}
+            </h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              {lang === 'zh' 
+                ? '我们的自修营专门为25-45岁的城市工作专业人士设计，提供全面的压力管理、个人成长和生活方式优化训练。通过结合自然疗法、正念练习和实用技能培训，帮助参与者建立更健康、更平衡的生活方式。'
+                : 'Our Self-Improvement Training Camp is specifically designed for urban working professionals aged 25-45, offering comprehensive stress management, personal growth, and lifestyle optimization training. Through a combination of nature therapy, mindfulness practices, and practical skill development, we help participants build healthier, more balanced lifestyles.'
+              }
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center space-x-2 text-gray-600">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '压力管理和放松技巧' : 'Stress management and relaxation techniques'}</span>
+              </li>
+              <li class="flex items-center space-x-2 text-gray-600">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '目标设定和成就规划' : 'Goal setting and achievement planning'}</span>
+              </li>
+              <li class="flex items-center space-x-2 text-gray-600">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '时间管理和效率提升' : 'Time management and productivity enhancement'}</span>
+              </li>
+              <li class="flex items-center space-x-2 text-gray-600">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '正念和冥想练习' : 'Mindfulness and meditation practices'}</span>
+              </li>
+            </ul>
+            <Button href="/booking" size="lg">
+              {lang === 'zh' ? '了解更多' : 'Learn More'}
+            </Button>
+          </div>
+          <div class="relative">
+            <div class="aspect-square bg-gradient-to-br from-[#0f4746] to-[#498280] rounded-2xl flex items-center justify-center">
+              <div class="text-center text-white p-8">
+                <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <h3 class="text-2xl font-bold mb-2">
+                  {lang === 'zh' ? '自修营' : 'Training Camp'}
+                </h3>
+                <p class="text-lg">
+                  {lang === 'zh' ? '城市专业人士' : 'Urban Professionals'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#0f4746] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        {lang === 'zh' ? '准备好开始您的健康之旅了吗？' : 'Ready to Begin Your Wellness Journey?'}
+      </h2>
+      <p class="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+        {lang === 'zh' 
+          ? '选择适合您的项目，立即预订您的沐然旅休体验'
+          : 'Choose the program that suits you and book your Arcadia retreat experience today'
+        }
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/booking" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+          {t.nav.booking}
+        </Button>
+        <Button href="/accommodations" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+          {t.nav.accommodations}
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>

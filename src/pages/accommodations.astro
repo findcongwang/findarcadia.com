@@ -1,0 +1,341 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, type Language } from '../i18n/translations';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+
+// Get language from URL params
+const url = new URL(Astro.request.url);
+const lang = (url.searchParams.get('lang') as Language) || 'en';
+const t = translations[lang];
+---
+
+<Layout title={t.accommodations.title} description={t.accommodations.subtitle} lang={lang}>
+  <!-- Hero Section -->
+  <section class="relative py-20 bg-gradient-to-br from-[#0f4746] to-[#498280] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          {t.accommodations.title}
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+          {t.accommodations.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Glamping Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '豪华露营住宿' : 'Luxury Glamping Accommodations'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '体验舒适与自然的完美结合' : 'Experience the perfect blend of comfort and nature'}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- 5-Meter Yurt -->
+        <Card class="overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#0f4746] to-[#498280] flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+              <h2 class="text-3xl font-bold mb-2">{t.accommodations.yurt.title}</h2>
+              <p class="text-lg">{t.accommodations.yurt.capacity}</p>
+            </div>
+          </div>
+          <CardContent class="p-8">
+            <div class="mb-6">
+              <h3 class="text-2xl font-bold text-[#0f4746] mb-2">
+                {t.accommodations.yurt.price}
+              </h3>
+              <p class="text-gray-600 text-lg leading-relaxed mb-4">
+                {t.accommodations.yurt.description}
+              </p>
+            </div>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '设施特色：' : 'Features:'}
+              </h4>
+              <ul class="space-y-2">
+                {t.accommodations.yurt.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <!-- 4-Meter Bell Tent -->
+        <Card class="overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#498280] to-[#0f4746] flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 21v-4a2 2 0 012-2h4a2 2 0 012 2v4"></path>
+              </svg>
+              <h2 class="text-3xl font-bold mb-2">{t.accommodations.bellTent.title}</h2>
+              <p class="text-lg">{t.accommodations.bellTent.capacity}</p>
+            </div>
+          </div>
+          <CardContent class="p-8">
+            <div class="mb-6">
+              <h3 class="text-2xl font-bold text-[#0f4746] mb-2">
+                {t.accommodations.bellTent.price}
+              </h3>
+              <p class="text-gray-600 text-lg leading-relaxed mb-4">
+                {t.accommodations.bellTent.description}
+              </p>
+            </div>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '设施特色：' : 'Features:'}
+              </h4>
+              <ul class="space-y-2">
+                {t.accommodations.bellTent.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tent Sites Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {t.accommodations.tentSites.title}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {t.accommodations.tentSites.subtitle}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Self-Pitch Tent Sites -->
+        <Card class="p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <h3 class="text-2xl font-bold text-[#0f4746] mb-2">
+              {t.accommodations.tentSites.selfPitch.title}
+            </h3>
+            <p class="text-2xl font-bold text-[#0f4746] mb-4">
+              {t.accommodations.tentSites.selfPitch.price}
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+              {t.accommodations.tentSites.selfPitch.description}
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '包含内容：' : 'What\'s Included:'}
+              </h4>
+              <ul class="space-y-2">
+                {t.accommodations.tentSites.selfPitch.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <!-- BYO Tent Sites -->
+        <Card class="p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <h3 class="text-2xl font-bold text-[#0f4746] mb-2">
+              {t.accommodations.tentSites.byoTent.title}
+            </h3>
+            <p class="text-2xl font-bold text-[#0f4746] mb-4">
+              {t.accommodations.tentSites.byoTent.price}
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+              {t.accommodations.tentSites.byoTent.description}
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold text-[#0f4746] mb-3">
+                {lang === 'zh' ? '包含内容：' : 'What\'s Included:'}
+              </h4>
+              <ul class="space-y-2">
+                {t.accommodations.tentSites.byoTent.features.map((feature) => (
+                  <li class="flex items-center space-x-2 text-gray-600">
+                    <svg class="w-4 h-4 text-[#0f4746] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button href="/booking" size="lg" class="w-full">
+              {lang === 'zh' ? '立即预订' : 'Book Now'}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Amenities Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {t.accommodations.amenities.title}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {t.accommodations.amenities.subtitle}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {t.accommodations.amenities.items.map((amenity) => (
+          <Card class="p-6 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-semibold text-[#0f4746]">
+                  {amenity.name}
+                </h3>
+                <span class={`px-2 py-1 rounded-full text-xs font-semibold ${
+                  amenity.available === 'Overnight guests only' || amenity.available === '仅限过夜客人'
+                    ? 'bg-orange-100 text-orange-800'
+                    : 'bg-green-100 text-green-800'
+                }`}>
+                  {amenity.available}
+                </span>
+              </div>
+              <p class="text-gray-600 leading-relaxed">
+                {amenity.description}
+              </p>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Features Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '特别设施' : 'Special Features'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '为过夜客人提供的专属设施' : 'Exclusive facilities for overnight guests'}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h3 class="text-2xl font-bold text-[#0f4746] mb-6">
+            {lang === 'zh' ? '户外按摩浴缸和红外线桑拿' : 'Outdoor Jacuzzi & Infrared Sauna'}
+          </h3>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            {lang === 'zh' 
+              ? '我们的过夜客人可以享受我们最先进的户外按摩浴缸和红外线桑拿设施。在森林美景中放松身心，享受独特的健康体验。这些设施仅在过夜客人住宿期间开放，确保私密性和舒适性。'
+              : 'Our overnight guests can enjoy our state-of-the-art outdoor jacuzzi and infrared sauna facilities. Relax in the forest setting and experience unique wellness treatments. These facilities are exclusively available during overnight stays, ensuring privacy and comfort.'
+            }
+          </p>
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-center space-x-2 text-gray-600">
+              <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '加热户外按摩浴缸，可欣赏森林美景' : 'Heated outdoor jacuzzi with forest views'}</span>
+            </li>
+            <li class="flex items-center space-x-2 text-gray-600">
+              <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '最先进的红外线桑拿排毒体验' : 'State-of-the-art infrared sauna detox experience'}</span>
+            </li>
+            <li class="flex items-center space-x-2 text-gray-600">
+              <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '仅限过夜客人使用，确保私密性' : 'Exclusive access for overnight guests only'}</span>
+            </li>
+          </ul>
+          <Button href="/booking" size="lg">
+            {lang === 'zh' ? '预订过夜住宿' : 'Book Overnight Stay'}
+          </Button>
+        </div>
+        <div class="relative">
+          <div class="aspect-square bg-gradient-to-br from-[#0f4746] to-[#498280] rounded-2xl flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold mb-2">
+                {lang === 'zh' ? '专属设施' : 'Exclusive Facilities'}
+              </h3>
+              <p class="text-lg">
+                {lang === 'zh' ? '过夜客人专享' : 'Overnight Guests Only'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#0f4746] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        {lang === 'zh' ? '选择您的完美住宿' : 'Choose Your Perfect Accommodation'}
+      </h2>
+      <p class="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+        {lang === 'zh' 
+          ? '从豪华蒙古包到传统帐篷营地，我们为每位客人提供完美的住宿选择'
+          : 'From luxury yurts to traditional tent sites, we have the perfect accommodation option for every guest'
+        }
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/booking" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+          {t.nav.booking}
+        </Button>
+        <Button href="/programs" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+          {t.nav.programs}
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>

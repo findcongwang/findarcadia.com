@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+
+// Get language from URL params for initial render
+const url = new URL(Astro.request.url);
+const lang = (url.searchParams.get('lang') as 'en' | 'zh') || 'en';
+---
+
+<Layout title="Arcadia Wellness Retreats" description="Escape to our 40-acre private forest retreat in Gravenhurst, ON. Experience nature-immersive glamping, permaculture design, and holistic wellness programs designed to eliminate chronic stress and reconnect you with nature." lang={lang}>
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0f4746] via-[#498280] to-[#0f4746] text-white overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')]"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-translate="hero.title">
+          Arcadia Wellness Retreats
+        </h1>
+        <p class="text-xl md:text-2xl mb-4 text-gray-200" data-translate="hero.subtitle">
+          Longevity, Wellness, Permaculture
+        </p>
+        <p class="text-lg md:text-xl mb-8 text-gray-300 max-w-3xl mx-auto leading-relaxed" data-translate="hero.description">
+          Escape to our 40-acre private forest retreat in Gravenhurst, ON. Experience nature-immersive glamping, permaculture design, and holistic wellness programs designed to eliminate chronic stress and reconnect you with nature.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button href="/programs" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+            <span data-translate="hero.cta">Explore Programs</span>
+          </Button>
+          <Button href="/booking" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+            <span data-translate="nav.booking">Book Now</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4" data-translate="features.title">
+          Why Choose Arcadia?
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-translate="features.subtitle">
+          We offer unique nature-immersive experiences to help you reconnect with yourself and nature
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2" data-translate="features.natureHealing.title">
+              Nature Healing
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600" data-translate="features.natureHealing.description">
+              40-acre private forest offering forest bathing, yoga, and meditation experiences
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2" data-translate="features.luxuryGlamping.title">
+              Luxury Glamping
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600" data-translate="features.luxuryGlamping.description">
+              Comfortable yurts and bell tents with modern amenities and outdoor jacuzzi
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2" data-translate="features.permaculture.title">
+              Permaculture
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600" data-translate="features.permaculture.description">
+              Sustainable living practices, farm-to-table experiences, and eco-friendly learning
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Preview Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4" data-translate="programs.title">
+          Programs & Experiences
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-translate="programs.subtitle">
+          Transform your mind, body, and spirit in nature
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Card class="overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#0f4746] to-[#498280] flex items-center justify-center">
+            <div class="text-center text-white">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold" data-translate="programs.dayRetreat.title">Day Retreat Package</h3>
+            </div>
+          </div>
+          <CardContent class="p-6">
+            <p class="text-gray-600 mb-4" data-translate="programs.dayRetreat.description">Private 40-acre forest access, fireside tea ceremony, spacious yurt lounge, and personalized activities.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold text-[#0f4746]" data-translate="programs.dayRetreat.price">From $89 CAD</span>
+              <Button href="/programs" variant="outline">Learn More</Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card class="overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="h-64 bg-gradient-to-br from-[#498280] to-[#0f4746] flex items-center justify-center">
+            <div class="text-center text-white">
+              <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold" data-translate="programs.wellnessProgram.title">2-Day/2-Night Wellness Retreat</h3>
+            </div>
+          </div>
+          <CardContent class="p-6">
+            <p class="text-gray-600 mb-4" data-translate="programs.wellnessProgram.description">Morning yoga, detox tea meditation, forest bathing, primal fitness, Wim Hof method, fireside chats, and stargazing.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold text-[#0f4746]" data-translate="programs.wellnessProgram.price">From $299 CAD</span>
+              <Button href="/programs" variant="outline">Learn More</Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#0f4746] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4" data-translate="cta.title">
+        Ready to Begin Your Wellness Journey?
+      </h2>
+      <p class="text-xl mb-8 text-gray-200 max-w-3xl mx-auto" data-translate="cta.subtitle">
+        Book your Arcadia retreat experience today and reconnect with nature to restore your mind-body balance
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/booking" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+          <span data-translate="nav.booking">Book Now</span>
+        </Button>
+        <Button href="/contact" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+          <span data-translate="nav.contact">Contact</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline src="/language-handler.js"></script>

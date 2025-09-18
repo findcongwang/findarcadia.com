@@ -1,0 +1,262 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, type Language } from '../i18n/translations';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+
+// Get language from URL params
+const url = new URL(Astro.request.url);
+const lang = (url.searchParams.get('lang') as Language) || 'en';
+const t = translations[lang];
+---
+
+<Layout title={t.about.title} description={t.about.description} lang={lang}>
+  <!-- Hero Section -->
+  <section class="relative py-20 bg-gradient-to-br from-[#0f4746] to-[#498280] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          {t.about.title}
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+          {t.about.mission}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-6">
+            {lang === 'zh' ? '我们的使命' : 'Our Mission'}
+          </h2>
+          <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+            {t.about.description}
+          </p>
+          <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+            {lang === 'zh' 
+              ? '我们相信，通过重新连接自然，人们可以找到内心的平静，恢复身心平衡，并建立更健康的生活方式。我们的40英亩私人森林度假村为城市专业人士和寻求自然体验的旅行者提供了一个完美的避风港。'
+              : 'We believe that by reconnecting with nature, people can find inner peace, restore mind-body balance, and build healthier lifestyles. Our 40-acre private forest retreat provides the perfect sanctuary for urban professionals and travelers seeking natural experiences.'
+            }
+          </p>
+          <Button href="/programs" size="lg">
+            {lang === 'zh' ? '探索我们的项目' : 'Explore Our Programs'}
+          </Button>
+        </div>
+        <div class="relative">
+          <div class="aspect-square bg-gradient-to-br from-[#0f4746] to-[#498280] rounded-2xl flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold mb-2">
+                {lang === 'zh' ? '40英亩' : '40 Acres'}
+              </h3>
+              <p class="text-lg">
+                {lang === 'zh' ? '私人森林' : 'Private Forest'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '我们的价值观' : 'Our Values'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '指导我们工作的核心原则' : 'Core principles that guide our work'}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '可持续性' : 'Sustainability'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '我们致力于环保实践和永续农业设计，确保我们的活动对环境产生积极影响' : 'We are committed to eco-friendly practices and permaculture design, ensuring our activities have a positive impact on the environment'}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '社区' : 'Community'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '我们培养一个支持性的社区环境，鼓励个人成长和相互联系' : 'We foster a supportive community environment that encourages personal growth and mutual connection'}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '整体健康' : 'Holistic Wellness'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '我们采用整体方法，关注身体、心理和精神健康的平衡发展' : 'We take a holistic approach, focusing on the balanced development of physical, mental, and spiritual well-being'}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '我们的客人' : 'Our Guests'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '我们为不同背景的客人提供定制的健康体验' : 'We provide customized wellness experiences for guests from diverse backgrounds'}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <Card class="p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="w-12 h-12 bg-[#0f4746] rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-semibold text-[#0f4746]">
+                {lang === 'zh' ? '城市专业人士' : 'Urban Professionals'}
+              </h3>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600 mb-4">
+              {lang === 'zh' 
+                ? '年龄25-45岁的城市工作专业人士，寻求从快节奏生活中解脱，重新连接自然，恢复身心平衡。'
+                : 'Urban working professionals aged 25-45 seeking escape from fast-paced life, reconnecting with nature, and restoring mind-body balance.'
+              }
+            </p>
+            <ul class="text-gray-600 space-y-2">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '压力管理和放松技巧' : 'Stress management and relaxation techniques'}</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '自我提升训练营' : 'Self-improvement training camps'}</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '豪华露营体验' : 'Luxury glamping experiences'}</span>
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card class="p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="w-12 h-12 bg-[#498280] rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-semibold text-[#0f4746]">
+                {lang === 'zh' ? '年轻背包客' : 'Young Backpackers'}
+              </h3>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600 mb-4">
+              {lang === 'zh' 
+                ? '年龄20-30岁的年轻背包客和冒险爱好者，寻求独特的自然体验和可持续旅行选择。'
+                : 'Young backpackers and adventure enthusiasts aged 20-30 seeking unique natural experiences and sustainable travel options.'
+              }
+            </p>
+            <ul class="text-gray-600 space-y-2">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '经济实惠的帐篷住宿' : 'Affordable tent accommodations'}</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '户外冒险活动' : 'Outdoor adventure activities'}</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{lang === 'zh' ? '生态旅游体验' : 'Ecotourism experiences'}</span>
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#0f4746] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        {lang === 'zh' ? '加入我们的健康之旅' : 'Join Our Wellness Journey'}
+      </h2>
+      <p class="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+        {lang === 'zh' ? '无论您是谁，我们都有适合您的体验。立即预订，开始您的自然连接之旅。' : 'No matter who you are, we have an experience for you. Book now and begin your journey of natural connection.'}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/booking" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+          {t.nav.booking}
+        </Button>
+        <Button href="/programs" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+          {t.nav.programs}
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>

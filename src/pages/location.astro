@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { translations, type Language } from '../i18n/translations';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+
+// Get language from URL params
+const url = new URL(Astro.request.url);
+const lang = (url.searchParams.get('lang') as Language) || 'en';
+const t = translations[lang];
+---
+
+<Layout title={t.location.title} description={t.location.subtitle} lang={lang}>
+  <!-- Hero Section -->
+  <section class="relative py-20 bg-gradient-to-br from-[#0f4746] to-[#498280] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          {t.location.title}
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+          {t.location.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Address & Driving Directions -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-6">
+            {t.location.map.title}
+          </h2>
+          <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+            {t.location.map.description}
+          </p>
+          
+          <div class="bg-gray-50 p-6 rounded-lg mb-8">
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-4">
+              {lang === 'zh' ? '地址' : 'Address'}
+            </h3>
+            <p class="text-gray-700 text-lg leading-relaxed">
+              {t.location.address}
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-4">
+              {t.location.driving.title}
+            </h3>
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span class="text-lg">{t.location.driving.fromToronto}</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span class="text-lg">{t.location.driving.fromBarrie}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="aspect-square bg-gradient-to-br from-[#0f4746] to-[#498280] rounded-2xl flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold mb-2">
+                {lang === 'zh' ? '马斯科卡' : 'Muskoka'}
+              </h3>
+              <p class="text-lg">
+                {lang === 'zh' ? '安大略省' : 'Ontario, Canada'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Sky Preserve Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <div class="aspect-square bg-gradient-to-br from-[#498280] to-[#0f4746] rounded-2xl flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              <h3 class="text-2xl font-bold mb-2">
+                {lang === 'zh' ? '暗夜保护区' : 'Dark Sky'}
+              </h3>
+              <p class="text-lg">
+                {lang === 'zh' ? '观星天堂' : 'Stargazing Paradise'}
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-6">
+            {t.location.darkSky.title}
+          </h2>
+          <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+            {t.location.darkSky.description}
+          </p>
+          
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '无光污染环境' : 'No light pollution'}</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '完美的观星条件' : 'Perfect stargazing conditions'}</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '流星雨观测' : 'Meteor shower viewing'}</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+              <svg class="w-5 h-5 text-[#0f4746]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>{lang === 'zh' ? '银河系清晰可见' : 'Clear Milky Way visibility'}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearby Attractions Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {t.location.nearby.title}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {t.location.nearby.subtitle}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {t.location.nearby.attractions.map((attraction) => (
+          <Card class="p-8 hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+                    {attraction.name}
+                  </h3>
+                  <span class="inline-block bg-[#0f4746] text-white px-3 py-1 rounded-full text-sm font-semibold">
+                    {attraction.type}
+                  </span>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-500 mb-1">
+                    {lang === 'zh' ? '距离' : 'Distance'}
+                  </p>
+                  <p class="text-lg font-semibold text-[#0f4746]">
+                    {attraction.distance}
+                  </p>
+                </div>
+              </div>
+              <p class="text-gray-600 leading-relaxed">
+                {attraction.description}
+              </p>
+            </CardHeader>
+            <CardContent>
+              <Button href="/booking" variant="outline" size="sm">
+                {lang === 'zh' ? '计划访问' : 'Plan Visit'}
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '交互式地图' : 'Interactive Map'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '探索我们周围的美景和景点' : 'Explore the beautiful surroundings and attractions around us'}
+        </p>
+      </div>
+      
+      <Card class="overflow-hidden">
+        <div class="h-96 bg-gradient-to-br from-[#0f4746] to-[#498280] flex items-center justify-center">
+          <div class="text-center text-white p-8">
+            <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+            </svg>
+            <h3 class="text-2xl font-bold mb-2">
+              {lang === 'zh' ? '地图即将推出' : 'Map Coming Soon'}
+            </h3>
+            <p class="text-lg">
+              {lang === 'zh' ? '我们正在开发交互式地图功能' : 'We are developing interactive map features'}
+            </p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </section>
+
+  <!-- Travel Tips Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0f4746] mb-4">
+          {lang === 'zh' ? '旅行贴士' : 'Travel Tips'}
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          {lang === 'zh' ? '让您的旅程更加顺利和愉快' : 'Make your journey smoother and more enjoyable'}
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '最佳时间' : 'Best Time to Visit'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '春季到秋季（5月-10月）是最佳访问时间，天气宜人，活动丰富' : 'Spring to Fall (May-October) offers the best weather and most activities'}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '停车' : 'Parking'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '所有客人免费停车，包括过夜和日间客人' : 'Complimentary parking available for all guests, both overnight and day visitors'}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card class="text-center p-8 hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <div class="w-16 h-16 bg-[#0f4746] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#0f4746] mb-2">
+              {lang === 'zh' ? '准备清单' : 'What to Bring'}
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <p class="text-gray-600">
+              {lang === 'zh' ? '舒适的户外服装、防晒霜、驱虫剂和相机捕捉美好回忆' : 'Comfortable outdoor clothing, sunscreen, bug spray, and camera to capture memories'}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#0f4746] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        {lang === 'zh' ? '准备好探索马斯科卡了吗？' : 'Ready to Explore Muskoka?'}
+      </h2>
+      <p class="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+        {lang === 'zh' 
+          ? '预订您的沐然旅休体验，探索这个美丽的地区'
+          : 'Book your Arcadia retreat experience and explore this beautiful region'
+        }
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/booking" size="lg" class="bg-white text-[#0f4746] hover:bg-gray-100">
+          {t.nav.booking}
+        </Button>
+        <Button href="/programs" variant="outline" size="lg" class="border-white text-white hover:bg-white hover:text-[#0f4746]">
+          {t.nav.programs}
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>
